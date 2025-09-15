@@ -58,7 +58,7 @@ const Home = () => {
         className='border border-gray-300 rounded-2xl p-2 mb-2'
       />
      <button onClick={createPaste}
-     className='border border-gray-300 rounded-2xl p-2  mb-2 text-black font-bold hover:bg-gray-200 transition-colors'>
+     className='border border-gray-300 rounded-2xl p-2  mb-2 text-gray-400 font-bold hover:bg-gray-200 hover:text-black transition-colors'>
        {pasteId ? 'Update Paste' : 'Create Paste'}
       </button>
 

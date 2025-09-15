@@ -4,6 +4,17 @@ import { useSelector,useDispatch} from 'react-redux';
 import toast from 'react-hot-toast';
 import { NavLink } from 'react-router-dom';
 import { useState } from 'react';
+import {
+  Edit2,
+  Eye,
+  Trash2,
+  Copy,
+  Share2,
+  Twitter,
+  Facebook,
+  Linkedin,
+  MessageCircle,
+} from 'lucide-react'; // Icons
 
 
 
@@ -52,112 +63,146 @@ const paste = filteredData[0]; // Assuming you want to share the first paste in 
     setShowShareOptions(false);
   };
   return (
-    <div>
-      <input
-      className='border border-gray-300 rounded-2xl p-2 mt-5 mb-2'
+    <div className='min-h-screen  p-6'>
+      <div className='max-w-4xl mx-auto'>
+       <input
+      className='border border-gray-300 rounded-2xl p-2 mt-5 mb-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-400'
         type="search"
         placeholder="Search..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
+      </div>
+     
       <div className='flex flex-col gap-5'>
       {filteredData.length > 0 &&
       filteredData.map((paste) =>{
         return(
-          <div className='border border-gray-300 rounded-2xl p-2' key={paste?._id}>
-            <div>
-            {paste.title}
-             </div>
-             <div>
-               {paste.content}
-             </div>
-              <div className='flex flex-row gap-2 mt-2 place-content-evenly'>
-                <button >
-                  <NavLink to={`/?pasteId=${paste?._id}`}>
-                    Edit
+          <div className=' bg-white border border-gray-200 rounded-2xl shadow-sm p-4' key={paste?._id}>
+            {/* Header Row*/}
+            <div className='flex justify-between items-center'>
+            <h2 className='text-lg font-semibold text-gray-800'>  {paste.title}</h2> 
+              
+
+              <div className='flex items-center gap-3'>
+                 <NavLink to={`/?pasteId=${paste?._id}`}>
+                        <button className='p-2 hover:bg-gray-100 rounded-full' >
+                         <Edit2 size={18} />
+                        </button>
                     </NavLink>
+                 
+
+                    <NavLink to={`/pastes/${paste?._id}`}>
+                      <button className="p-2 hover:bg-gray-100 rounded-full">
+                        <Eye size={18} />
+                      </button>
+                    </NavLink>
+
+
+                    <button
+                     onClick={() => handleDelete(paste?._id)}
+                     className="p-2 hover:bg-red-100 rounded-full text-red-500"
+                    >
+                      <Trash2 size={18} />
                     </button>
 
-                  <button>
-                    <NavLink to={`/pastes/${paste?._id}`}>
-                      View
-                      </NavLink>
+                       <button
+                         onClick={() => {
+                         navigator.clipboard.writeText(paste?.content);
+                         toast.success('Copied to clipboard');
+                        }}
+                        className="p-2 hover:bg-gray-100 rounded-full"
+                      >
+                       <Copy size={18} />
                       </button>
 
-                    <button onClick={() => handleDelete(paste?._id)}>Delete</button>
+                         <button
+                          onClick={handleShare}
+                          className="p-2 hover:bg-gray-100 rounded-full"
+                      >
+                         <Share2 size={18} />
+                      </button>
+                      </div>
+              </div>
 
-                      <button onClick={() => {navigator.clipboard.writeText(paste?.content)
-                        toast.success("Copied to clipboard");
-                        }}>Copy</button>
+               {/* Date */}
+              <div className="text-xs text-gray-500 mt-1 text-right">
+                {new Date(paste.createdAt).toLocaleString('en-US', {
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}
+              </div>
 
-                        <button onClick={handleShare }>Share</button>
+               {/* Content */}
+              <p className="mt-4 text-gray-700 whitespace-pre-wrap">
+                {paste.content}
+              </p>
+
+              
+
+
+
                      {showShareOptions && (
-        <div className="absolute top-full left-0 mt-2 p-2 bg-white shadow-lg rounded-lg flex flex-col gap-2 z-10">
-          <button
-            onClick={() =>
-              handleSocialShare(
-                `https://twitter.com/intent/tweet?text=Check this paste: ${pasteUrl}`,
-                "Twitter"
-              )
-            }
-          >
-            Twitter
-          </button>
+        <div className="absolute right-10 mt-2 p-3 bg-white shadow-md rounded-lg flex flex-col gap-2 ">
+         <button
+                    onClick={() =>
+                      handleSocialShare(
+                        `https://twitter.com/intent/tweet?text=Check this paste: ${pasteUrl}`,
+                        'Twitter'
+                      )
+                    }
+                    className="flex items-center gap-2 text-blue-500 hover:underline"
+                  >
+                    <Twitter size={16} /> Twitter
+                  </button>
+
+         <button
+                    onClick={() =>
+                      handleSocialShare(
+                        `https://api.whatsapp.com/send?text=Check this paste: ${pasteUrl}`,
+                        'WhatsApp'
+                      )
+                    }
+                    className="flex items-center gap-2 text-green-500 hover:underline"
+                  >
+                    <MessageCircle size={16} /> WhatsApp
+                  </button>
 
           <button
-            onClick={() =>
-              handleSocialShare(
-                `https://api.whatsapp.com/send?text=Check this paste: ${pasteUrl}`,
-                "WhatsApp"
-              )
-            }
-          >
-            WhatsApp
-          </button>
+                    onClick={() =>
+                      handleSocialShare(
+                        `https://www.facebook.com/sharer/sharer.php?u=${pasteUrl}`,
+                        'Facebook'
+                      )
+                    }
+                    className="flex items-center gap-2 text-blue-600 hover:underline"
+                  >
+                    <Facebook size={16} /> Facebook
+                  </button>
 
-          <button
-            onClick={() =>
-              handleSocialShare(
-                `https://www.facebook.com/sharer/sharer.php?u=${pasteUrl}`,
-                "Facebook"
-              )
-            }
-          >
-            Facebook
-          </button>
 
-          <button
-            onClick={() =>
-              handleSocialShare(
-                `https://www.linkedin.com/shareArticle?mini=true&url=${pasteUrl}&title=Check this paste`,
-                "LinkedIn"
-              )
-            }
-          >
-            LinkedIn
-          </button>
+           <button
+                    onClick={() =>
+                      handleSocialShare(
+                        `https://www.linkedin.com/shareArticle?mini=true&url=${pasteUrl}&title=Check this paste`,
+                        'LinkedIn'
+                      )
+                    }
+                    className="flex items-center gap-2 text-blue-700 hover:underline"
+                  >
+                    <Linkedin size={16} /> LinkedIn
+                  </button>
         </div>
       )}
-
-                </div>
-              <div className="text-gray-500 text-sm">
-               {new Date(paste.createdAt).toLocaleString("en-US", {
-                 year: "numeric",
-                 month: "short",
-                 day: "numeric",
-                 hour: "2-digit",
-                 minute: "2-digit",
-  })}
-</div>
-
           </div>
-        )
-      }
+ ) }
       )}
       </div>
-    
     </div>
-  )
-}
+  );
+};
 
 export default Paste

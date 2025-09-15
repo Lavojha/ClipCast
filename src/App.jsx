@@ -22,7 +22,7 @@ const router = createBrowserRouter([
     <div>
     <Navbar />
     <Paste />
-    </div>
+    </div>,
   },
   {
     path: '/pastes/:id',
@@ -30,7 +30,7 @@ const router = createBrowserRouter([
     <div>
     <Navbar />
     <ViewPaste />
-    </div>
+    </div>,
   },
 ]);
 

@@ -1,45 +1,51 @@
-import React from 'react'
-import { useParams } from 'react-router-dom';
-import { useSelector } from 'react-redux';
-
-
+import React from "react";
+import { useParams } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 const ViewPaste = () => {
-  const {id}=useParams();
+  const { id } = useParams();
   const allPastes = useSelector((state) => state.paste.pastes);
-  const paste = allPastes.filter((p) => p._id === id)[0];
-  console.log(paste);
-  return (
-    <div className=' mt-10 p-4 border border-gray-300 rounded-2xl'>
-      <div className='flex flex-row mb-4 gap-2 place-content-between'>
+  const paste = allPastes.find((p) => p._id === id);
 
-      <input
-        type="text"
-        placeholder='Enter title'
-        value={paste.title}
-        disabled
-        // onChange={(e) => setTitle(e.target.value)}
-        className='border border-gray-300 rounded-2xl p-2 mb-2'
-      />
-     {/* <button onClick={createPaste}
-     className='border border-gray-300 rounded-2xl p-2  mb-2 text-black font-bold hover:bg-gray-200 transition-colors'>
-       {pasteId ? 'Update Paste' : 'Create Paste'}
-      </button> */}
-
+  if (!paste) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-gray-500 text-lg">Paste not found</p>
       </div>
-      
+    );
+  }
 
-<div>
-      <textarea
-        placeholder='Enter your content here...'
-        value={paste.content}
-        disabled
-        // onChange={(e) => setValue(e.target.value)}
-        className='border border-gray-300 rounded-2xl p-2 w-full h-64'
-      />
-</div>
+  return (
+    <div className="min-h-screen bg-gray-50 py-10 px-4">
+      <div className="max-w-4xl mx-auto bg-white border border-gray-200 rounded-2xl shadow-md p-6">
+        {/* Header */}
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold text-gray-800 mb-2">
+            {paste.title}
+          </h1>
+          <p className="text-sm text-gray-500">
+            Created on{" "}
+            {new Date(paste.createdAt).toLocaleString("en-US", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
+          </p>
+        </div>
+
+        {/* Content */}
+        <div>
+          <textarea
+            value={paste.content}
+            disabled
+            className="border border-gray-300 rounded-xl p-4 w-full h-80 text-gray-700 bg-gray-50 resize-none focus:outline-none"
+          />
+        </div>
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default ViewPaste
+export default ViewPaste;
