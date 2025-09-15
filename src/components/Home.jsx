@@ -1,0 +1,80 @@
+import React from 'react'
+import { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { updateToPastes,addToPastes } from '../redux/pasteSlice';
+import { useDispatch, useSelector } from 'react-redux';
+
+
+const Home = () => {
+  const [title, setTitle] = React.useState('');
+  const [value, setValue] = React.useState('');
+  const [searchParam, setSearchParam] = useSearchParams();
+
+  const pasteId = searchParam.get("pasteId");
+
+  const dispatch = useDispatch();
+  const allPastes = useSelector((state) => state.paste.pastes);
+
+   // if pasteId is present, we are in edit mode, so we need to populate the fields with existing data
+    useEffect(() => {
+      if (!pasteId) return;
+      const paste = allPastes.find((p) => p._id === pasteId);
+      setTitle(paste.title);
+      setValue(paste.content);
+    }, [pasteId]);
+
+  function createPaste(){
+    const paste = {
+      title: title,
+      content: value,
+      _id: pasteId || Date.now().toString(36),
+      createdAt: new Date().toISOString(),
+       updatedAt: new Date().toISOString(),
+    };
+  
+    if(pasteId){
+      //update
+      dispatch(updateToPastes(paste));
+    }
+    else{
+      //create
+      dispatch(addToPastes(paste));
+    }
+
+    // after creation or updation
+    setTitle('');
+    setValue('');
+    setSearchParam({}); 
+  }
+  return (
+    <div className=' mt-10 p-4 border border-gray-300 rounded-2xl'>
+      <div className='flex flex-row mb-4 gap-2 place-content-between'>
+
+      <input
+        type="text"
+        placeholder='Enter title'
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        className='border border-gray-300 rounded-2xl p-2 mb-2'
+      />
+     <button onClick={createPaste}
+     className='border border-gray-300 rounded-2xl p-2  mb-2 text-black font-bold hover:bg-gray-200 transition-colors'>
+       {pasteId ? 'Update Paste' : 'Create Paste'}
+      </button>
+
+      </div>
+      
+
+<div>
+      <textarea
+        placeholder='Enter your content here...'
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        className='border border-gray-300 rounded-2xl p-2 w-full h-64'
+      />
+</div>
+    </div>
+  )
+}
+
+export default Home
