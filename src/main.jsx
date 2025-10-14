@@ -6,12 +6,15 @@ import { store } from './store.js'
 import { Toaster } from 'react-hot-toast';
 import './index.css'
 import App from './App.jsx'
+import ThemeProvider from './context/ThemeContext.jsx'
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+  <React.StrictMode>
+    <ThemeProvider>
   <Provider store={store}>
-      <App />
-      <Toaster />
-    </Provider>,
-    </StrictMode>
+    <App />
+    <Toaster />
+  </Provider>
+</ThemeProvider>
+</React.StrictMode>
 )

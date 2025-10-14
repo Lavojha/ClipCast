@@ -38,7 +38,7 @@ function App() {
 
 
   return (
-    <div>
+    <div className='bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-100'>
       {/* <h1 className="text-3xl font-bold underline">Hello world!</h1>
       <br /> */}
       <RouterProvider router={router} />
